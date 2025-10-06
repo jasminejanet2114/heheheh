@@ -1,0 +1,274 @@
+/* --- General Reset and Setup --- */
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%; /* Ensures the body covers the full viewport */
+    font-family: sans-serif; /* A fallback font */
+}
+
+/* --- Purple Background and Centering --- */
+.container {
+    /* The main purple background color (using a vibrant purple similar to the image) */
+    background-color: #A020F0; /* Medium-to-dark purple */
+    
+    /* Make the container full screen */
+    width: 100%;
+    min-height: 100vh; /* Viewport height for full-screen coverage */
+    
+    /* Center content vertically and horizontally using Flexbox */
+    display: flex;
+    flex-direction: column; /* Stack items (title and button) vertically */
+    justify-content: center; /* Center items vertically */
+    align-items: center; /* Center items horizontally */
+    
+    /* Ensure text is visible against the dark background */
+    color: white; 
+}
+
+/* --- Main Title Styling --- */
+.main-title {
+    /* Text appearance is a bit serif/decorative in the image */
+    font-family: 'Times New Roman', serif; /* Use a classic serif font */
+    font-size: 3em; /* Adjust size as needed */
+    font-weight: bold;
+    letter-spacing: 0.1em; /* Add some spacing to the letters */
+    margin-bottom: 20px; /* Space between title and button */
+}
+
+/* --- Next Button Styling --- */
+.next-button {
+    /* Basic button styling */
+    background-color: transparent; /* Transparent background */
+    color: white; /* White text */
+    border: 2px solid white; /* White border */
+    padding: 10px 30px; /* Padding inside the button */
+    font-size: 1.2em;
+    cursor: pointer; /* Indicates it's clickable */
+    text-transform: uppercase;
+    font-weight: bold;
+    
+    /* Optional: Add a subtle transition for hover effects */
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* Optional: Hover effect for the button */
+.next-button:hover {
+    background-color: white;
+    color: #A020F0; /* Change text to the background purple on hover */
+}
+/* Add these styles to the bottom of your style.css file */
+
+/* 1. Style for the container that will hold all the balloons */
+.balloon-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden; /* Keeps balloons inside the page */
+    pointer-events: none; /* Allows clicking on elements *behind* the balloons */
+}
+
+/* 2. Style for the individual balloon elements */
+.balloon {
+    position: absolute;
+    width: 80px; /* Size of the balloon */
+    height: 100px;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; /* Gives it a balloon shape */
+    box-shadow: inset -10px -10px 0 rgba(0, 0, 0, 0.2); /* For a 3D effect */
+    animation: float 10s ease-in-out infinite; /* Animation to make it float */
+    transform: translateY(100vh); /* Start off-screen at the bottom */
+}
+
+/* 3. Style for the balloon string (the little knot at the bottom) */
+.balloon::after {
+    content: "";
+    position: absolute;
+    bottom: -10px; /* Position it just below the balloon */
+    left: calc(50% - 3px); /* Center it */
+    width: 6px;
+    height: 6px;
+    background-color: inherit; /* Same color as the balloon */
+    border-radius: 50%;
+    transform: rotate(45deg);
+}
+
+/* 4. Define the floating animation */
+@keyframes float {
+    0%, 100% {
+        transform: translateY(100vh) rotate(0deg); /* Start and end at the bottom */
+        opacity: 0;
+    }
+    50% {
+        opacity: 1; /* Fully visible in the middle */
+    }
+    99% {
+        transform: translateY(-20vh) rotate(5deg); /* Go up past the top */
+        opacity: 0;
+    }
+}
+
+/* 5. Set specific colors and starting positions for multiple balloons */
+.balloon:nth-child(1) {
+    background-color: #eb1009; /* Coral */
+    left: 10%;
+    animation-duration: 12s; /* Slower float */
+    animation-delay: 1s;
+}
+
+.balloon:nth-child(2) {
+    background-color: #ebe8e2; /* Yellow */
+    left: 80%;
+    animation-duration: 10s;
+    animation-delay: 3s;
+}
+
+.balloon:nth-child(3) {
+    background-color: #f10909; /* Mint Green */
+    left: 45%;
+    animation-duration: 15s; /* Slower float */
+    animation-delay: 0s;
+}
+
+.balloon:nth-child(4) {
+    background-color: #edf3f3; /* Teal */
+    left: 25%;
+    animation-duration: 11s;
+    animation-delay: 2s;
+}
+/* --- CAKE STYLES --- */
+
+/* Center the cake below the main text */
+.cake {
+    position: relative; /* Allows candle positioning */
+    margin: 40px auto 0; /* Add space below button, center horizontally */
+    width: 200px; /* Overall width of the cake */
+    height: 150px; /* Overall height of the cake */
+}
+
+/* Base style for all cake layers */
+.layer {
+    position: absolute;
+    width: 100%;
+    border-radius: 50% / 10%; /* Makes the top edge slightly curved */
+    box-shadow: 0 -5px 0 rgba(0, 0, 0, 0.1); /* Slight shadow for depth */
+}
+
+/* Bottom layer (biggest) */
+.layer-bottom {
+    top: 90px;
+    height: 60px;
+    background-color: #f7a3a6; /* Soft pink bottom layer */
+}
+
+/* Middle layer */
+.layer-middle {
+    top: 45px;
+    height: 50px;
+    background-color: #ffe6a7; /* Yellowish middle layer */
+    transform: scale(0.9); /* Slightly smaller than bottom layer */
+}
+
+/* Top layer (smallest) */
+.layer-top {
+    top: 0;
+    height: 50px;
+    background-color: #ffffff; /* White top layer (icing) */
+    transform: scale(0.8); /* Smallest layer */
+}
+
+/* CANDLE STYLES */
+.candle {
+    position: absolute;
+    width: 8px;
+    height: 25px;
+    background: linear-gradient(to top, #ffcc5c, #ff6f69); /* Red/Yellow gradient */
+    border-radius: 4px;
+    top: -20px; /* Position it above the cake top */
+    left: calc(50% - 4px); /* Center it */
+    z-index: 10;
+}
+
+/* Flame using pseudo-element */
+.candle::before {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: -2px;
+    width: 12px;
+    height: 12px;
+    background-color: #ffeb3b; /* Bright yellow */
+    border-radius: 50%;
+    box-shadow: 0 0 5px 2px #ff6f69; /* Soft red glow */
+    animation: pulse 1s infinite alternate; /* Make the flame flicker */
+}
+
+/* Flame animation */
+@keyframes pulse {
+    0% { transform: scale(0.9); }
+    100% { transform: scale(1.1); }
+}
+/* (Keep the previous CSS for .container, .main-title, .next-button) */
+
+/* --- Note Styling --- */
+.note {
+    /* Style the appearance of your note */
+    background-color: white; 
+    color: #A020F0; /* Use the purple text for contrast */
+    padding: 20px;
+    margin-top: 30px; /* Space from the button */
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    max-width: 80%;
+    text-align: center;
+    font-size: 1.5em;
+    font-family: sans-serif;
+    
+    /* Crucial: Hide the note initially */
+    display: none; 
+    
+    /* Optional: Add a smooth fade-in effect */
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+}
+
+/* CSS to make the note visible and apply fade-in */
+.note.visible {
+    display: block;
+    opacity: 1;
+}
+/* (Keep all previous CSS for body, html, .container, .main-title, .next-button, .note, .note.visible) */
+
+/* Add this to your existing styles.css file */
+
+/* --- Heart Icon Styling --- */
+.heart-icon {
+    margin-top: 15px; /* Space between the paragraph and the heart */
+    display: flex;    /* Use flexbox to center the SVG if it were inline */
+    justify-content: center; /* Center the heart horizontally */
+}
+
+.heart-icon svg {
+    /* Set the color of the heart to the purple theme */
+    color: #A020F0; /* The main purple color */
+    
+    /* Adjust size if the height/width attributes in HTML are not enough */
+    width: 30px; 
+    height: 30px;
+    
+    /* Optional: Add a subtle animation to the heart */
+    animation: pulse 1.5s infinite;
+}
+
+/* Keyframe animation for the heart pulse */
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1); /* Slightly enlarge the heart */
+    }
+    100% {
+        transform: scale(1);
+    }
+}
